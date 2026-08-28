@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Makes the website responsive on phones -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>Raksha Bandhan ✨</title>
+
+    <!-- ================================
+         CSS FILE
+         ================================ -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================================
+         GLOBAL UI
+         Progress indicator + Toast
+         ================================ -->
+
+    <div class="progress" id="progress">
+        Scene 1 / 9
+    </div>
+
+    <div id="toast"></div>
+
+
+    <!-- ==================================================
+         SCENE 1 — WELCOME SCREEN
+         ================================================== -->
+
+    <section class="scene active" id="s1">
+
+        <!-- Falling decorations -->
+        <div class="decor" id="decor"></div>
+
+        <div class="card">
+
+            <div class="rakhi">🪢</div>
+
+            <div class="tilak">🪷</div>
+
+            <h1>Happy Raksha Bandhan! 💛</h1>
+
+            <p class="small">
+                A tiny interactive surprise made just for you.
+            </p>
+
+            <p>
+                <b>From:</b> Your favourite deorr 😌
+            </p>
+
+            <button class="btn"
+                    onclick="go(2); confetti()">
+                Open the surprise ✨
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- ==================================================
+     SCENE 2 — MUSIC SCREEN
+     ================================================== -->
+
+<section class="scene" id="s2">
+
+    <div class="card">
+
+        <div class="rakhi">🧿</div>
+
+        <h2>Before we begin…</h2>
+
+        <p>
+            Turn up your volume and get ready for a little surprise. 💛
+        </p>
+
+        <button class="btn"
+                onclick="startMusic(); go(3)">
+            Start the experience 🎵
+        </button>
+
+        <button class="btn alt"
+                onclick="go(3)">
+            No music
+        </button>
+
+    </div>
+</section>
+
+
+<!-- ==================================================
+     BACKGROUND MUSIC
+     Change "song.mp3" to your song's filename
+     ================================================== -->
+
+<audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+
+    <!-- ==================================================
+         SCENE 3 — FRIENDSHIP QUIZ
+         ================================================== -->
+
+    <section class="scene" id="s3">
+
+        <div class="card quiz">
+
+            <h2>The sister-by-choice quiz 🧠</h2>
+
+            <p>
+                Let's see how well you know your favourite
+                sis-by-choice!
+            </p>
+
+            <!-- Question appears here -->
+            <div class="question" id="q"></div>
+
+            <!-- Answer buttons appear here -->
+            <div class="choices" id="answers"></div>
+
+            <p class="small" id="qhint">
+                Choose an answer.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- ==================================================
+         SCENE 4 — SURPRISE #1
+         ================================================== -->
+
+    <section class="scene" id="s4">
+
+        <div class="card">
+
+            <div class="gift">🎁</div>
+
+            <h2>You unlocked Surprise #1!</h2>
+
+            <p>
+                Official siss certificate:
+            </p>
+
+            <h1>
+                🏆 BEST SIS/BHABII EVER 🏆
+            </h1>
+
+            <p>
+                Valid forever. No refunds. 😭
+            </p>
+
+            <button class="btn"
+                    onclick="go(5)">
+                Continue →
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- ==================================================
+         SCENE 5 — MEMORIES
+         ================================================== -->
+
+    <section class="scene" id="s5">
+
+        <div class="card">
+
+            <h2>Us, in little pieces 📜</h2>
+
+            <div class="memory">
+                ⏱️
+                <b>Memory #1</b>
+                <br>
+                All the time we spent together, and the little things that made it special.
+            </div>
+
+            <div class="memory">
+                😝
+                <b>Memory #2</b>
+                <br>
+                The silly gossips we shared making our bond stronger than ever.
+
+                And, How can i forget about my teaaa providerrrr
+            </div>
+
+            <div class="memory">
+                😋
+                <b>Memory #3</b>
+                <br>
+                Anddd, Lastlyy My kuchuu puchuu bhabiiiiii, the one who always makes me laugh and smile
+            </div>
+
+            <p class="small">
+                No photos needed — these little moments are
+                about the bond we chose. 💛
+            </p>
+
+            <button class="btn"
+                    onclick="go(6)">
+                Next game 🎮
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- ==================================================
+         SCENE 6 — RAKHI MATCHING GAME
+         ================================================== -->
+
+    <section class="scene" id="s6">
+
+        <div class="card match">
+
+            <h2>Rakhi Match 🪢</h2>
+
+            <p>
+                Find the two matching rakhis.
+            </p>
+
+            <!-- Cards are generated by JavaScript -->
+            <div class="grid" id="matchGrid"></div>
+
+            <p class="small" id="matchHint">
+                Tap two cards.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- ==================================================
+     SCENE 7 — FIND THE SPECIAL RAKHI
+     ================================================== -->
+
+<section class="scene" id="s7">
+
+    <div class="card">
+
+        <h2>Find the Special Rakhi 🔎</h2>
+
+        <p>
+            One rakhi is slightly different...
+            Can you spot it? 👀
+        </p>
+
+        <div class="hunt-info">
+            <span id="huntTries">❤️❤️❤️❤️❤️</span>
+            <span id="huntTimer">20s</span>
+        </div>
+
+        <div class="hunt-area" id="hunt"></div>
+
+        <p class="small" id="huntHint">
+            You have 5 tries. Look carefully! 👀
+        </p>
+
+        <!-- ==================================================
+        REPLAY BUTTON
+     Hidden until the player fails
+     ================================================== -->
+
+    <button
+    class="btn"
+    id="replayHunt"
+    onclick="setupHunt()"
+    style="display:none;">
+    Try Again 🔄
+    </button>
+
+    </div>
+
+</section>
+
+    <!-- ==================================================
+         SCENE 8 — SURPRISE #2
+         ================================================== -->
+
+    <section class="scene" id="s8">
+
+        <div class="card">
+
+            <div class="gift">💝</div>
+
+            <h2>Surprise #2 unlocked!</h2>
+
+            <p>
+                For all the teasing, random arguments,
+                laughing, annoying each other and being there
+                when it matters…
+            </p>
+
+            <h2>
+                You're stuck with me as my sis-by-choice. 😭❤️
+            </h2>
+
+            <button class="btn"
+                    onclick="go(9); typeLetter()">
+                Open the final letter 💌
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- ==================================================
+         SCENE 9 — FINAL LETTER
+         ================================================== -->
+
+    <section class="scene" id="s9">
+
+        <div class="card">
+
+            <div class="rakhi">🪢</div>
+
+            <h2>One last thing…</h2>
+
+            <div class="letter">
+
+                <!-- Letter is typed by JavaScript -->
+                <span id="typed"></span>
+
+                <span class="cursor"></span>
+
+            </div>
+
+            <p class="small">
+                Happy Raksha Bandhan. Always stay awesome. 🌸
+            </p>
+
+            <button class="btn"
+                    onclick="confetti(); toast('Rakhi sent with maximum love! 🪢💛')">
+                Celebrate! 🎉
+            </button>
+
+        </div>
+    </section>
+
+    <audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <!-- ================================
+         JAVASCRIPT FILE
+         ================================ -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
